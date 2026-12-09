@@ -21,7 +21,7 @@ Before proceeding, ensure you have the following in place. **Security Note:** It
 | **AWS CLI v2** | Installed | Download and install the latest version from the official AWS documentation [1]. |
 | **IAM Credentials** | Available | You must have an **Access Key ID** and **Secret Access Key** for an IAM user with the necessary S3 permissions (e.g., `AmazonS3FullAccess` for this lab). |
 | **AWS Account** | Active | Ensure your account is active and you are aware of the Free Tier limits to avoid unexpected charges. |
-| **Target File** | Ready | A file (e.g., `Ahmed_Hossam_CV.pdf`) to be uploaded to S3. |
+| **Target File** | Ready | A file (e.g., `sample-document.pdf`) to be uploaded to S3. |
 
 ---
 
@@ -85,19 +85,19 @@ The `aws s3 cp` (copy) command is the workhorse for transferring files. It is hi
 The syntax is `aws s3 cp <source> <destination>`. We are copying a local file to the S3 bucket.
 
 ```bash
-aws s3 cp Ahmed_Hossam_CV.pdf s3://your-unique-bucket-name/
+aws s3 cp sample-document.pdf s3://your-unique-bucket-name/
 ```
 
 ### 3.2 Command Explanation
 
-*   `Ahmed_Hossam_CV.pdf`: The local path to the file. (Ensure you are in the directory containing this file, or use the full path).
+*   `sample-document.pdf`: The local path to the file. (Ensure you are in the directory containing this file, or use the full path).
 *   `s3://your-unique-bucket-name/`: The destination S3 URI. The trailing slash indicates that the file should be placed inside the bucket, maintaining its original filename.
 
 ### 3.3 Visual Confirmation
 
 The output will display the upload progress and a final confirmation of the file transfer.
 
-![AWS CLI Copy Command Output](H:\nti cloud\Doucmintation\aws-hands-on-labs\images/cli-upload-cv.png)
+![AWS CLI Copy Command Output](../images/cli-upload-cv.png)
 
 ---
 
@@ -130,7 +130,7 @@ You have successfully executed a complete AWS CLI workflow for S3, from configur
 *   The `aws s3 ls` command is used for verification.
 
 ### Further Exploration:
-*   **Cleanup:** Use `aws s3 rm s3://your-unique-bucket-name/Ahmed_Hossam_CV.pdf` to delete the file, and `aws s3 rb s3://your-unique-bucket-name` to remove the bucket.
+*   **Cleanup:** Use `aws s3 rm s3://your-unique-bucket-name/sample-document.pdf` to delete the file, and `aws s3 rb s3://your-unique-bucket-name` to remove the bucket.
 *   **Sync:** Explore `aws s3 sync` for synchronizing entire directories between your local machine and S3.
 
 ***

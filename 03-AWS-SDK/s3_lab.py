@@ -4,7 +4,7 @@
 Simple Boto3 script for S3:
 - List buckets
 - Create bucket (if not exists)
-- Upload file (Ahmed_Hossam_CV.pdf or test.txt)
+- Upload file (sample-document.pdf or test.txt)
 - Generate a presigned URL (optional)
 """
 import boto3
@@ -14,7 +14,7 @@ import os
 # Configuration
 BUCKET_NAME = "ahmed-sdk-lab-2025-01"   # Change to a unique name if needed
 REGION = "eu-central-1"
-FILE_TO_UPLOAD = "Ahmed_Hossam_CV.pdf"  # or "test.txt"
+FILE_TO_UPLOAD = "sample-document.pdf"  # or "test.txt"
 PRESIGN_EXPIRES = 7 * 24 * 60 * 60      # 7 days in seconds
 
 def ensure_bucket(s3_client, bucket_name, region):
